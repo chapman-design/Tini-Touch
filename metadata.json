@@ -1,0 +1,6 @@
+{
+  "name": "Tini Touch Aesthetics",
+  "description": "Boutique RN-led medical aesthetics in South Reno, NV by Christina Wardle, BSN, RN. Subtle neurotoxins, SkinPen microneedling, PRP/PRF, and Sculptra.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
