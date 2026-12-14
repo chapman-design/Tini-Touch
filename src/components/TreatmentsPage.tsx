@@ -30,14 +30,18 @@ export function TreatmentsPage({ onNavigate }: TreatmentsPageProps) {
       {/* Editorial Service Menu Header */}
       <section className="border-b border-[#E6E0D6] py-14 lg:py-20">
         <div className="mx-auto max-w-6xl px-6">
-          <button
-            type="button"
-            onClick={() => onNavigate('home')}
-            className="inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-[#46576B] hover:text-[#18293D] cursor-pointer transition-colors"
+          <a
+            href="/"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              onNavigate('home');
+            }}
+            className="inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-[#46576B] hover:text-[#18293D] transition-colors"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Home
-          </button>
+          </a>
 
           <div className="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">

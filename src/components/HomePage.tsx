@@ -16,6 +16,14 @@ interface HomePageProps {
 export function HomePage({ onNavigate }: HomePageProps) {
   const featuredTreatments = TREATMENTS.filter((item) => item.featuredOnHome);
 
+  const handleTreatmentsLink = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    onNavigate('treatments');
+  };
+
   return (
     <div>
       {/* Hero Section: Asymmetric Split + 4-Column Clinical Credibility Strip */}
@@ -52,14 +60,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   Book Appointment
                 </a>
 
-                <button
-                  type="button"
-                  onClick={() => onNavigate('treatments')}
-                  className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#18293D] underline-offset-4 hover:text-[#825E1E] hover:underline whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150"
+                <a
+                  href="/treatments"
+                  onClick={handleTreatmentsLink}
+                  className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#18293D] underline-offset-4 hover:text-[#825E1E] hover:underline whitespace-nowrap shrink-0 transition-colors duration-150"
                 >
                   Explore All 8 Treatments
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
+                </a>
               </div>
             </div>
 
@@ -104,14 +112,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Precision aesthetic care tailored to your anatomy
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('treatments')}
-              className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-md border border-[#E6E0D6] bg-[#FAF8F5] px-5 py-2.5 text-sm font-medium text-[#18293D] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#825E1E] hover:text-[#825E1E] md:self-auto cursor-pointer"
+            <a
+              href="/treatments"
+              onClick={handleTreatmentsLink}
+              className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-md border border-[#E6E0D6] bg-[#FAF8F5] px-5 py-2.5 text-sm font-medium text-[#18293D] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#825E1E] hover:text-[#825E1E] md:self-auto"
             >
               View Full Service Menu
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           {/* Asymmetric Bento Grid of Featured Treatments */}
@@ -162,15 +170,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     >
                       Book {item.name}
                     </a>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('treatments')}
-                      className={`min-h-[40px] text-sm whitespace-nowrap shrink-0 cursor-pointer hover:underline underline-offset-4 ${
+                    <a
+                      href="/treatments"
+                      onClick={handleTreatmentsLink}
+                      className={`inline-flex min-h-[40px] items-center text-sm whitespace-nowrap shrink-0 hover:underline underline-offset-4 ${
                         index === 0 ? 'text-slate-300 hover:text-white' : 'text-[#46576B] hover:text-[#18293D]'
                       }`}
                     >
                       Read Details
-                    </button>
+                    </a>
                   </div>
                 </article>
               );

@@ -2,12 +2,25 @@ import { CLINIC_CONFIG, CLINIC_IMAGES } from '../data/clinic';
 import type { PageRoute } from './Header';
 
 interface FooterProps {
+  currentPage: PageRoute;
   onNavigate: (page: PageRoute, sectionId?: string) => void;
   onOpenAccessibility: () => void;
 }
 
-export function Footer({ onNavigate, onOpenAccessibility }: FooterProps) {
+export function Footer({ currentPage, onNavigate, onOpenAccessibility }: FooterProps) {
   const year = new Date().getFullYear();
+
+  const handleLinkClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    page: PageRoute,
+    sectionId?: string
+  ) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    onNavigate(page, sectionId);
+  };
 
   return (
     <footer id="visit" className="border-t border-[#18293D] bg-[#18293D] text-slate-200">
@@ -98,40 +111,42 @@ export function Footer({ onNavigate, onOpenAccessibility }: FooterProps) {
             <h2 className="text-sm font-medium text-white">Explore</h2>
             <ul className="mt-4 space-y-2 text-sm text-slate-300">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('home')}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer"
+                <a
+                  href="/"
+                  onClick={(e) => handleLinkClick(e, 'home')}
+                  aria-current={currentPage === 'home' ? 'page' : undefined}
+                  className="hover:text-white hover:underline underline-offset-4"
                 >
                   Home
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('treatments')}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer"
+                <a
+                  href="/treatments"
+                  onClick={(e) => handleLinkClick(e, 'treatments')}
+                  aria-current={currentPage === 'treatments' ? 'page' : undefined}
+                  className="hover:text-white hover:underline underline-offset-4"
                 >
                   Treatments &amp; Service Menu
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('home', 'about')}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer"
+                <a
+                  href="/#about"
+                  onClick={(e) => handleLinkClick(e, 'home', 'about')}
+                  className="hover:text-white hover:underline underline-offset-4"
                 >
                   Meet Christina
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('treatments', 'faq')}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer"
+                <a
+                  href="/treatments#faq"
+                  onClick={(e) => handleLinkClick(e, 'treatments', 'faq')}
+                  className="hover:text-white hover:underline underline-offset-4"
                 >
                   Patient FAQ
-                </button>
+                </a>
               </li>
               <li>
                 <a

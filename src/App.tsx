@@ -10,16 +10,18 @@ import { Header, type PageRoute } from './components/Header';
 import { HomePage } from './components/HomePage';
 import { TreatmentsPage } from './components/TreatmentsPage';
 
+function getRouteFromLocation(): PageRoute {
+  if (typeof window === 'undefined') return 'home';
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  const hash = window.location.hash.replace('#', '');
+  if (pathname === '/treatments' || hash === 'treatments' || hash === 'faq') {
+    return 'treatments';
+  }
+  return 'home';
+}
+
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageRoute>(() => {
-    if (typeof window !== 'undefined') {
-      const hash = window.location.hash.replace('#', '');
-      if (hash === 'treatments' || hash === 'faq') {
-        return 'treatments';
-      }
-    }
-    return 'home';
-  });
+  const [currentPage, setCurrentPage] = useState<PageRoute>(getRouteFromLocation);
 
   const [a11yOpen, setA11yOpen] = useState(false);
   const [routeAnnouncement, setRouteAnnouncement] = useState('');
@@ -46,53 +48,97 @@ export default function App() {
   }, [reduceMotion]);
 
   useEffect(() => {
-    document.title =
-      currentPage === 'treatments'
-        ? 'Treatments & FAQ – Tini Touch Aesthetics'
-        : 'Tini Touch Aesthetics – South Reno Aesthetic Nursing';
+    const isTreatments = currentPage === 'treatments';
+    const nextTitle = isTreatments
+      ? 'Treatments & FAQ – Tini Touch Aesthetics'
+      : 'Tini Touch Aesthetics – South Reno Aesthetic Nursing';
+    const nextUrl = isTreatments
+      ? 'https://tinitouchaesthetics.com/treatments'
+      : 'https://tinitouchaesthetics.com/';
+    const nextDescription = isTreatments
+      ? 'Explore all 8 RN-led aesthetic treatments at Tini Touch Aesthetics in South Reno: Botox, Dysport, Daxxify, SkinPen microneedling, Integrity PRP/PRF, Sculptra, Hylenex, and patient FAQs.'
+      : 'Subtle, natural-looking neurotoxins, SkinPen microneedling, PRP/PRF, and Sculptra in South Reno by Christina Wardle, BSN, RN. Book your consult.';
+
+    document.title = nextTitle;
+
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = nextUrl;
+
+    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = nextUrl;
+
+    const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = nextTitle;
+
+    const metaDesc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (metaDesc) metaDesc.content = nextDescription;
   }, [currentPage]);
 
-  const navigateTo = useCallback((page: PageRoute, sectionId?: string) => {
-    setCurrentPage(page);
-    setRouteAnnouncement(
-      page === 'treatments'
-        ? 'Treatments and FAQ page loaded.'
-        : 'Home page loaded.'
-    );
-
-    if (typeof window !== 'undefined') {
-      const nextHash = sectionId ? `#${sectionId}` : `#${page}`;
-      if (window.location.hash !== nextHash) {
-        window.history.pushState(null, '', nextHash);
-      }
+  // Normalize legacy /#treatments URLs and scroll to section anchors on initial load
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const hash = window.location.hash.replace('#', '');
+    if (hash === 'treatments') {
+      window.history.replaceState(null, '', '/treatments');
+    } else if (hash === 'faq' && window.location.pathname !== '/treatments') {
+      window.history.replaceState(null, '', '/treatments#faq');
     }
 
-    if (sectionId) {
+    if (hash && hash !== 'home' && hash !== 'treatments') {
       setTimeout(() => {
-        const target = document.getElementById(sectionId);
+        const target = document.getElementById(hash);
         if (target) {
           target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
         }
-      }, 60);
-    } else {
-      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-      setTimeout(() => {
-        mainRef.current?.focus({ preventScroll: true });
-      }, 60);
+      }, 80);
     }
   }, [reduceMotion]);
 
-  useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '');
-      if (hash === 'treatments' || hash === 'faq') {
-        setCurrentPage('treatments');
-      } else if (hash === 'home' || hash === 'about' || hash === '') {
-        setCurrentPage('home');
+  const navigateTo = useCallback(
+    (page: PageRoute, sectionId?: string) => {
+      setCurrentPage(page);
+      setRouteAnnouncement(
+        page === 'treatments'
+          ? 'Treatments and FAQ page loaded.'
+          : 'Home page loaded.'
+      );
+
+      if (typeof window !== 'undefined') {
+        const basePath = page === 'treatments' ? '/treatments' : '/';
+        const nextUrl = sectionId ? `${basePath}#${sectionId}` : basePath;
+        const currentUrl = `${window.location.pathname}${window.location.hash}`;
+        if (currentUrl !== nextUrl) {
+          window.history.pushState(null, '', nextUrl);
+        }
       }
+
+      if (sectionId) {
+        setTimeout(() => {
+          const target = document.getElementById(sectionId);
+          if (target) {
+            target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+          }
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        setTimeout(() => {
+          mainRef.current?.focus({ preventScroll: true });
+        }, 60);
+      }
+    },
+    [reduceMotion]
+  );
+
+  useEffect(() => {
+    const syncRoute = () => {
+      setCurrentPage(getRouteFromLocation());
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
   }, []);
 
   return (
@@ -119,6 +165,7 @@ export default function App() {
       </main>
 
       <Footer
+        currentPage={currentPage}
         onNavigate={navigateTo}
         onOpenAccessibility={() => setA11yOpen(true)}
       />

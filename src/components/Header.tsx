@@ -12,21 +12,28 @@ interface HeaderProps {
 export function Header({ currentPage, onNavigate }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleLinkClick = (page: PageRoute, sectionId?: string) => {
+  const handleLinkClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    page: PageRoute,
+    sectionId?: string
+  ) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
     setMobileMenuOpen(false);
     onNavigate(page, sectionId);
   };
+
+  const visitHref = currentPage === 'treatments' ? '/treatments#visit' : '/#visit';
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E6E0D6] bg-[#FAF8F5]/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:px-6 md:gap-8">
         {/* Zone 1: Single-line Brand Emblem + Wordmark */}
         <a
-          href="#home"
-          onClick={(e) => {
-            e.preventDefault();
-            handleLinkClick('home');
-          }}
+          href="/"
+          onClick={(e) => handleLinkClick(e, 'home')}
           className="group inline-flex min-w-0 items-center gap-2 sm:gap-3.5 text-[#18293D] transition-colors duration-150"
         >
           <span className="h-[56px] w-[56px] sm:h-[84px] sm:w-[84px] md:h-[110px] md:w-[110px] overflow-hidden rounded-full mix-blend-multiply shrink-0 block">
@@ -49,11 +56,8 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#46576B]"
         >
           <a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              handleLinkClick('home');
-            }}
+            href="/"
+            onClick={(e) => handleLinkClick(e, 'home')}
             aria-current={currentPage === 'home' ? 'page' : undefined}
             className={`whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#18293D] hover:underline underline-offset-4 ${
               currentPage === 'home' ? 'text-[#18293D] underline' : ''
@@ -62,11 +66,8 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
             Home
           </a>
           <a
-            href="#treatments"
-            onClick={(e) => {
-              e.preventDefault();
-              handleLinkClick('treatments');
-            }}
+            href="/treatments"
+            onClick={(e) => handleLinkClick(e, 'treatments')}
             aria-current={currentPage === 'treatments' ? 'page' : undefined}
             className={`whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#18293D] hover:underline underline-offset-4 ${
               currentPage === 'treatments' ? 'text-[#18293D] underline' : ''
@@ -75,31 +76,22 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
             Treatments
           </a>
           <a
-            href="#about"
-            onClick={(e) => {
-              e.preventDefault();
-              handleLinkClick('home', 'about');
-            }}
+            href="/#about"
+            onClick={(e) => handleLinkClick(e, 'home', 'about')}
             className="whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#18293D] hover:underline underline-offset-4"
           >
             Meet Christina
           </a>
           <a
-            href="#faq"
-            onClick={(e) => {
-              e.preventDefault();
-              handleLinkClick('treatments', 'faq');
-            }}
+            href="/treatments#faq"
+            onClick={(e) => handleLinkClick(e, 'treatments', 'faq')}
             className="whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#18293D] hover:underline underline-offset-4"
           >
             FAQ
           </a>
           <a
-            href="#visit"
-            onClick={(e) => {
-              e.preventDefault();
-              handleLinkClick(currentPage, 'visit');
-            }}
+            href={visitHref}
+            onClick={(e) => handleLinkClick(e, currentPage, 'visit')}
             className="whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#18293D] hover:underline underline-offset-4"
           >
             Visit &amp; Hours
@@ -139,51 +131,36 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
         >
           <div className="flex flex-col gap-1">
             <a
-              href="#home"
-              onClick={(e) => {
-                e.preventDefault();
-                handleLinkClick('home');
-              }}
+              href="/"
+              onClick={(e) => handleLinkClick(e, 'home')}
               className="min-h-[44px] flex items-center text-base font-medium text-[#18293D] hover:text-[#825E1E]"
             >
               Home
             </a>
             <a
-              href="#treatments"
-              onClick={(e) => {
-                e.preventDefault();
-                handleLinkClick('treatments');
-              }}
+              href="/treatments"
+              onClick={(e) => handleLinkClick(e, 'treatments')}
               className="min-h-[44px] flex items-center text-base font-medium text-[#18293D] hover:text-[#825E1E]"
             >
               Treatments &amp; Service Menu
             </a>
             <a
-              href="#about"
-              onClick={(e) => {
-                e.preventDefault();
-                handleLinkClick('home', 'about');
-              }}
+              href="/#about"
+              onClick={(e) => handleLinkClick(e, 'home', 'about')}
               className="min-h-[44px] flex items-center text-base font-medium text-[#18293D] hover:text-[#825E1E]"
             >
               Meet Christina
             </a>
             <a
-              href="#faq"
-              onClick={(e) => {
-                e.preventDefault();
-                handleLinkClick('treatments', 'faq');
-              }}
+              href="/treatments#faq"
+              onClick={(e) => handleLinkClick(e, 'treatments', 'faq')}
               className="min-h-[44px] flex items-center text-base font-medium text-[#18293D] hover:text-[#825E1E]"
             >
               Patient FAQ
             </a>
             <a
-              href="#visit"
-              onClick={(e) => {
-                e.preventDefault();
-                handleLinkClick(currentPage, 'visit');
-              }}
+              href={visitHref}
+              onClick={(e) => handleLinkClick(e, currentPage, 'visit')}
               className="min-h-[44px] flex items-center text-base font-medium text-[#18293D] hover:text-[#825E1E]"
             >
               Visit &amp; Hours
