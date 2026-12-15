@@ -3,14 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#18293D" />
     <title>Tini Touch Aesthetics – South Reno Aesthetic Nursing</title>
     <meta
       name="description"
       content="Subtle, natural-looking neurotoxins, SkinPen microneedling, PRP/PRF, and Sculptra in South Reno by Christina Wardle, BSN, RN. Book your consult."
     />
     <link rel="canonical" href="https://tinitouchaesthetics.com/" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tinitouchaesthetics.com/" />
     <meta property="og:site_name" content="Tini Touch Aesthetics" />
@@ -21,13 +27,21 @@
     />
     <meta
       property="og:image"
-      content="https://tinitouchaesthetics.com/assets/aistudio/IMG_3370_a3e80578.jpeg"
+      content="https://tinitouchaesthetics.com/og-image.jpg"
     />
     <meta
+      property="og:image:secure_url"
+      content="https://tinitouchaesthetics.com/og-image.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
       property="og:image:alt"
-      content="Christina Wardle, BSN, RN performing SkinPen Precision microneedling at Tini Touch Aesthetics in South Reno"
+      content="Tini Touch Aesthetics logo emblem alongside founder Christina Wardle, BSN, RN in her South Reno suite"
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://tinitouchaesthetics.com/" />
     <meta name="twitter:title" content="Tini Touch Aesthetics – South Reno Aesthetic Nursing" />
     <meta
       name="twitter:description"
@@ -35,7 +49,11 @@
     />
     <meta
       name="twitter:image"
-      content="https://tinitouchaesthetics.com/assets/aistudio/IMG_3370_a3e80578.jpeg"
+      content="https://tinitouchaesthetics.com/og-image.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Tini Touch Aesthetics logo emblem alongside founder Christina Wardle, BSN, RN in her South Reno suite"
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,11 +68,23 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebSite",
+            "@id": "https://tinitouchaesthetics.com/#website",
+            "url": "https://tinitouchaesthetics.com/",
+            "name": "Tini Touch Aesthetics",
+            "alternateName": ["Tini Touch", "tinitouchaesthetics.com"],
+            "publisher": { "@id": "https://tinitouchaesthetics.com/#clinic" }
+          },
+          {
             "@type": "MedicalBusiness",
             "@id": "https://tinitouchaesthetics.com/#clinic",
             "name": "Tini Touch Aesthetics",
             "url": "https://tinitouchaesthetics.com",
-            "image": "https://tinitouchaesthetics.com/assets/aistudio/IMG_3370_a3e80578.jpeg",
+            "logo": "https://tinitouchaesthetics.com/favicon-192x192.png",
+            "image": [
+              "https://tinitouchaesthetics.com/og-image.jpg",
+              "https://tinitouchaesthetics.com/assets/aistudio/IMG_3324_3c196fa3.jpeg"
+            ],
             "description": "RN-led medical aesthetics practice in South Reno, Nevada offering conservative neurotoxins (Botox, Dysport, Daxxify), SkinPen Precision microneedling, Integrity PRP/PRF, Sculptra biostimulators, and Hylenex filler dissolving.",
             "slogan": "Subtle enhancements, timeless confidence.",
             "medicalSpecialty": "Dermatologic",
